@@ -9,7 +9,13 @@ use platform::ButtonState;
 use super::*;
 use crate::game_save::{SaveFileStatus, SaveLineage, SaveSlot, StoreOutcome};
 use crate::party::records::PARTY_SIZE;
-use crate::start_menu::{synthetic_start_menu, SaveMode, SaveTarget, StartMenuOutcome};
+use crate::start_menu::{
+    synthetic_start_menu_at, ReturnMailToBag, SaveMode, SaveTarget, SendMailToPc, StartMenuOutcome,
+    TakeMailTarget,
+};
+
+/// SAVE's position on the field start menu, below BAG.
+const SAVE_CURSOR: usize = 1;
 
 /// Frames one SAVE flow gets before the test calls it wedged.
 const FRAME_BUDGET: usize = 4_000;
@@ -77,9 +83,24 @@ impl SaveTarget for SlotTarget {
     }
 }
 
+/// The SAVE flow never takes mail: the lead here holds none.
+impl TakeMailTarget for SlotTarget {
+    fn mail_text_speed(&self) -> TextSpeed {
+        TextSpeed::Mid
+    }
+
+    fn send_mail_to_pc(&mut self) -> SendMailToPc {
+        SendMailToPc::NothingToSend
+    }
+
+    fn return_mail_to_bag(&mut self) -> ReturnMailToBag {
+        ReturnMailToBag::NothingToReturn
+    }
+}
+
 /// Confirms SAVE on the start menu and answers every prompt YES.
 fn save_through_start_menu(target: &mut SlotTarget) {
-    let mut menu = synthetic_start_menu();
+    let mut menu = synthetic_start_menu_at(SAVE_CURSOR);
     for _ in 0..FRAME_BUDGET {
         let mut buttons = ButtonState::new();
         buttons.update(Buttons::A);
