@@ -34,7 +34,6 @@ const POKEBALL_SHEET: &str = "starter-chooser/image/pokeball_selection";
 const CIRCLE_SHEET: &str = "starter-chooser/image/starter_circle";
 const POKEBALL_ADDR: u32 = 0x0811_0000;
 const CIRCLE_ADDR: u32 = 0x0812_0000;
-/// Where the fixture writes the two records that name the sheets.
 const POKEBALL_RECORD: usize = 0x19_0000;
 const CIRCLE_RECORD: usize = 0x19_0100;
 

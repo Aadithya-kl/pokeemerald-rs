@@ -56,13 +56,11 @@ const fn sheet_tag(id: &str) -> Option<u16> {
     }
 }
 
-/// Whether the record at `record` carries the chooser's size and `tag`.
 fn is_sheet_record(ctx: &Context<'_>, record: u32, tag: u16) -> bool {
     u16_at_addr(ctx.rom, record + SHEET_SIZE_FIELD) == Some(SHEET_SIZE)
         && u16_at_addr(ctx.rom, record + SHEET_TAG_FIELD) == Some(tag)
 }
 
-/// Locate the sheet `id` through the record that names it.
 fn locate_named_sheet(
     ctx: &Context<'_>,
     id: &str,
@@ -87,7 +85,6 @@ fn locate_named_sheet(
     copies.plan_at(ctx, addr, report)
 }
 
-/// Locate each chooser sheet: through its record where upstream has one.
 fn locate_sheets(
     ctx: &Context<'_>,
     report: &mut Vec<ReportLine>,
