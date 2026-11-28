@@ -17,8 +17,7 @@
 //! copy of a sheet qualifies only when a pointer to it sits in a record whose
 //! own size and tag match, and exactly one copy must qualify, so an identical
 //! stray copy at a lower address cannot displace the one the record names. The
-//! bag/grass sheet has no record and is found from its pixels alone. Palettes
-//! and tilemaps are unchanged.
+//! bag/grass sheet has no record and is found from its pixels alone.
 //!
 //! Linkage is read from the same file. A linker map lists only global
 //! symbols, so a root upstream declares `static` is marked
