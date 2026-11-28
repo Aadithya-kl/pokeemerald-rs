@@ -378,7 +378,7 @@ fn stat_labels_are_admitted_only_where_the_other_scripts_are_ported() {
         );
         let expected_viability = if has_dedicated_stat_drop_handler
             || has_dedicated_evasion_drop_handler
-            || move_id == MoveId::DEFENSE_CURL
+            || matches!(move_id, MoveId::DEFENSE_CURL | MoveId::AGILITY)
         {
             Ok(())
         } else {

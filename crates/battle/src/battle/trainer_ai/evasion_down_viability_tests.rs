@@ -242,7 +242,6 @@ fn check_viability_admits_sweet_scent_but_not_first_turn_setup_or_other_stat_eff
         MoveId::DOUBLE_TEAM,
         MoveId::MINIMIZE,
         MoveId::HARDEN,
-        MoveId::AGILITY,
         MoveId::STRING_SHOT,
         MoveId::FAKE_TEARS,
     ] {
