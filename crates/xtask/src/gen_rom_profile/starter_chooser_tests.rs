@@ -371,10 +371,9 @@ fn a_lower_identical_stray_does_not_displace_the_sheet_record_copy() {
     let (rom, entries) = fixture();
     let mut rom = rom;
     let ball: Vec<u8> = distinctive_tiles(4).iter().map(|b| b ^ 0x11).collect();
-    // A stray identical copy below the one the sheet record names.
     let packed = lz77_literals(&ball);
     rom[0x0F_0000..0x0F_0000 + packed.len()].copy_from_slice(&packed);
-    // sSpriteSheet_PokeballSelect[0]: {data = 0x08110000, size = 0x0800, tag = 0x1000}.
+    // `sSpriteSheet_PokeballSelect[0]` (`starter_choose.c:284-292`).
     let mut record = Vec::new();
     record.extend_from_slice(&0x0811_0000u32.to_le_bytes());
     record.extend_from_slice(&0x0800u16.to_le_bytes());
@@ -419,7 +418,6 @@ fn each_sheet_resolves_to_its_record_copy_over_a_lower_stray() {
 
 #[test]
 fn a_record_naming_the_lower_copy_picks_it_and_the_other_stays_unchosen() {
-    // The record, not address order, decides: here it names the low copy.
     let (mut rom, entries) = with_stray(POKEBALL_SHEET, 0x0F_0000);
     rom[POKEBALL_RECORD..POKEBALL_RECORD + 16].copy_from_slice(&sheet_record(
         0x080F_0000,
