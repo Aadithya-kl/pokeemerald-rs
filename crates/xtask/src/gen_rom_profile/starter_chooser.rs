@@ -13,7 +13,7 @@
 //! The pokeball-selection and starter-circle sheets are named by the
 //! `CompressedSpriteSheet` records upstream loads them through
 //! (`sSpriteSheet_PokeballSelect`, `sSpriteSheet_StarterCircle`,
-//! `starter_choose.c:284-302`, loaded at `:420-422`): `{data, size, tag}`. A
+//! `starter_choose.c:284-302`, loaded at `:420-421`): `{data, size, tag}`. A
 //! copy of a sheet qualifies only when a pointer to it sits in a record whose
 //! own size and tag match, and exactly one copy must qualify, so an identical
 //! stray copy at a lower address cannot displace the one the record names. The
@@ -39,15 +39,15 @@ const TILEMAP_PREFIX: &str = "starter-chooser/raw/";
 /// A `CompressedSpriteSheet` is `{data: u32, size: u16, tag: u16}`.
 const SHEET_SIZE_FIELD: u32 = 4;
 const SHEET_TAG_FIELD: u32 = 6;
-/// Both chooser sheets are declared `.size = 0x0800` (`starter_choose.c:289,299`).
+/// Both chooser sheets are declared `.size = 0x0800` (`starter_choose.c:288,298`).
 const SHEET_SIZE: u16 = 0x0800;
 /// `TAG_POKEBALL_SELECT` and `TAG_STARTER_CIRCLE` (`starter_choose.c:33-34`).
 const POKEBALL_SELECT_TAG: u16 = 0x1000;
 const STARTER_CIRCLE_TAG: u16 = 0x1001;
 
 /// The tag in the sprite-sheet record that names the sheet `id`, or `None`
-/// for a sheet no record names (the bag/grass tiles, loaded as a plain
-/// `LoadBgTiles` source).
+/// for a sheet no record names (the bag/grass tiles, which upstream
+/// decompresses straight to VRAM with `LZ77UnCompVram`, `starter_choose.c:400`).
 const fn sheet_tag(id: &str) -> Option<u16> {
     match id.as_bytes() {
         b"starter-chooser/image/pokeball_selection" => Some(POKEBALL_SELECT_TAG),
