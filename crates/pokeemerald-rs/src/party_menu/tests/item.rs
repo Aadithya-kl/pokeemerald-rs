@@ -8,7 +8,11 @@ use crate::party::records::SlotFacts;
 use crate::party_menu::item::{take_held_item, TakeItemOutcome};
 
 fn item_menu() -> (PartyScreen, Pad) {
-    let mut screen = field(party(vec![Mon::new(1).held(POTION), Mon::new(2)]));
+    item_menu_of(Mon::new(1).held(POTION))
+}
+
+fn item_menu_of(lead: Mon) -> (PartyScreen, Pad) {
+    let mut screen = field(party(vec![lead, Mon::new(2)]));
     let mut pad = Pad::new();
     // SUMMARY, SWITCH, ITEM, CANCEL
     taps(
@@ -22,7 +26,7 @@ fn item_menu() -> (PartyScreen, Pad) {
 #[test]
 fn item_opens_give_take_cancel_even_when_nothing_is_held() {
     use PartyAction::{CancelToActions, Give, TakeItem};
-    let (screen, _) = item_menu();
+    let (screen, _) = item_menu_of(Mon::new(1));
     assert_eq!(screen.menu().unwrap().0, [Give, TakeItem, CancelToActions]);
 }
 

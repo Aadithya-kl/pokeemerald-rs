@@ -89,6 +89,12 @@ fn refusals_come_in_upstream_order() {
         refusal(records.clone(), request(true), 0),
         PartyScreenTick::Refused(SwitchRefusal::AlreadyInBattle { slot: 0 })
     );
+    let active_fainted = party(vec![Mon::new(1).fainted(), Mon::new(2), Mon::new(4)]);
+    assert_eq!(
+        refusal(active_fainted, request(true), 0),
+        PartyScreenTick::Refused(SwitchRefusal::NoEnergy { slot: 0 }),
+        "a fainted active member is out of energy before it is already in battle"
+    );
     let picked = BattleSwitchRequest {
         already_selected: Some(2),
         ..request(false)
